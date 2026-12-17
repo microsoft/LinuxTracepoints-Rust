@@ -27,7 +27,7 @@ fn format_rewrite() -> io::Result<()> {
         // Read format file from zip.
         let mut zip_file = zip.by_index(zip_index)?;
         let zip_filename = zip_file
-            .name()
+            .name()?
             .split(&['/', '\\'])
             .last()
             .unwrap_or("")

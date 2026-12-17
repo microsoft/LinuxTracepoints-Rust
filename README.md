@@ -25,6 +25,10 @@
 - [tracepoint_perf](tracepoint_perf) provides support for reading and writing the
   `perf.data` file format.
 
+## Requirements
+
+All workspace crates require Rust 1.99 or later.
+
 ## Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a
