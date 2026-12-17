@@ -91,8 +91,8 @@ impl UserEventsDataFile {
                 clear_errno();
                 let mounts_file = unsafe {
                     linux::fopen(
-                        "/proc/mounts\0".as_ptr().cast::<ffi::c_char>(),
-                        "r\0".as_ptr().cast::<ffi::c_char>(),
+                        c"/proc/mounts".as_ptr(),
+                        c"r".as_ptr(),
                     )
                 };
                 if mounts_file.is_null() {
