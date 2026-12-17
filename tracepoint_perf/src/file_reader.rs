@@ -1649,7 +1649,7 @@ impl DataFileReader {
         buffer: &mut vec::Vec<u8>,
     ) -> io::Result<bool> {
         if data_size >= 0x80000000
-            || data_size % 8 != 0
+            || !data_size.is_multiple_of(8)
             || data_size > data_end_file_pos - file.pos()
         {
             return Ok(false);
@@ -1812,7 +1812,9 @@ impl ReaderAttrs {
         }
 
         let ids: Vec<u64> = ids_bytes
-            .chunks_exact(U64_SIZE)
+            .as_chunks::<U64_SIZE>()
+            .0
+            .iter()
             .map(|chunk| byte_reader.read_u64(chunk))
             .collect();
 

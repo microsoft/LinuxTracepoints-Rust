@@ -19,7 +19,7 @@ categories = [
 ]
 repository = "https://github.com/microsoft/LinuxTracepoints-Rust"
 readme = "README.md"
-rust-version = "1.64"
+rust-version = "1.99"
 
 [dependencies]
 eventheader_types = { version = "= 0.5.0", path = "../eventheader_types" }

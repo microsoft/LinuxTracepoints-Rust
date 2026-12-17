@@ -382,7 +382,7 @@ impl PerfFieldFormat {
                                     result.element_size_shift = 0;
                                 }
                                 FieldEncoding::Value16 => {
-                                    if result.size % SIZEOF_U16 != 0 {
+                                    if !result.size.is_multiple_of(SIZEOF_U16) {
                                         result.set_hex_dump();
                                         break 'DeductionDone;
                                     }
@@ -390,7 +390,7 @@ impl PerfFieldFormat {
                                     result.element_size_shift = 1;
                                 }
                                 FieldEncoding::Value32 => {
-                                    if result.size % SIZEOF_U32 != 0 {
+                                    if !result.size.is_multiple_of(SIZEOF_U32) {
                                         result.set_hex_dump();
                                         break 'DeductionDone;
                                     }
@@ -398,7 +398,7 @@ impl PerfFieldFormat {
                                     result.element_size_shift = 2;
                                 }
                                 FieldEncoding::Value64 => {
-                                    if result.size % SIZEOF_U64 != 0 {
+                                    if !result.size.is_multiple_of(SIZEOF_U64) {
                                         result.set_hex_dump();
                                         break 'DeductionDone;
                                     }
@@ -414,7 +414,7 @@ impl PerfFieldFormat {
                                 }
                             }
                         } else {
-                            if result.size % result.specified_array_count != 0 {
+                            if !result.size.is_multiple_of(result.specified_array_count) {
                                 result.set_hex_dump();
                                 break 'DeductionDone;
                             }

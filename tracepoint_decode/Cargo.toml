@@ -20,7 +20,7 @@ categories = [
 ]
 repository = "https://github.com/microsoft/LinuxTracepoints-Rust"
 readme = "README.md"
-rust-version = "1.64"
+rust-version = "1.99"
 
 [features]
 default = ["rustc_1_77"]
@@ -33,7 +33,7 @@ rustc_1_77 = []
 eventheader_types = { version = "= 0.5.0", path = "../eventheader_types" }
 
 [dev-dependencies]
-zip = ">= 2.1"
+zip = "9.9"
 
 [target."cfg(unix)".dependencies]
 # Uses libc::gmtime_r when converting time64 to string.
